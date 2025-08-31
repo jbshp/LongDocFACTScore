@@ -44,14 +44,14 @@ class LongDocFACTScore():
         for src, hyp in zip(srcs, hyps):
             src_sents = sent_tokenize(src)
             sentence_embeddings_src = self.sent_model.encode(
-                src_sents, show_progress_bar=False
+                src_sents, show_progress_bar=False, convert_to_numpy=True
             )
             doc_scores = []
             hyp_array = sent_tokenize(hyp)
             for idx, hyp_sentence in enumerate(hyp_array):
                 # for each sentence in summary, calculate the most similar sentence in the source article
                 sentence_embeddings_hyp = self.sent_model.encode(
-                    hyp_sentence, show_progress_bar=False
+                    hyp_sentence, show_progress_bar=False, convert_to_numpy=True
                 )
                 scores = util.cos_sim(sentence_embeddings_hyp, sentence_embeddings_src)[
                     0
